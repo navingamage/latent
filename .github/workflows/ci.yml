@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # The engine holds nearly all of the logic and needs no Xcode project, so it
+  # runs first and fails fast.
+  engine:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: make test
+
+  app:
+    runs-on: macos-26
+    timeout-minutes: 30
+    needs: engine
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Test
+        run: make test-app
+      - name: Build
+        run: make app
