@@ -10,7 +10,7 @@
 # through a script that would only call env.ASSETS.fetch anyway.
 
 name = "latent-site"
-compatibility_date = "2027-01-01"
+compatibility_date = "2026-12-31"
 
 # One address. A workers.dev URL beside the custom domain is a second copy of
 # the same pages for a search engine to find and rank.
