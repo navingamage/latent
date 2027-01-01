@@ -14,7 +14,7 @@ A card does not wipe a photo when you delete it. It only marks the space as free
 
 macOS asks for an administrator's password when you scan a card, because reading a whole card needs one. macOS shows that window, and Latent never sees the password.
 
-Latent does not check for updates. New versions are on the [releases page](https://github.com/navingamage/latent/releases).
+Latent does not check for updates. New versions are on the [releases page](https://github.com/navingamage/latent/releases). There is help at [latent.antipodetech.com](https://latent.antipodetech.com/support).
 
 ## What it does
 
