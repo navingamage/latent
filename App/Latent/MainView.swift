@@ -51,8 +51,9 @@ struct ChooseView: View {
                 }
                 VStack(spacing: 10) {
                     Label("Latent only reads the card. It never changes anything on it.", systemImage: "lock").foregroundStyle(.secondary)
+                    if !model.cards.list.isEmpty { Text("Your Mac asks for your password first, because reading a whole card needs an administrator. Latent never sees it.").font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center) }
                     Button("Scan a Card Copy…") { model.openImage() }
-                    Text("This version is for camera cards and USB sticks. Other drives are not listed.").font(.callout).foregroundStyle(.secondary)
+                    Text("This version is for camera cards and USB sticks, and looks for photos and videos only.").font(.callout).foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: 560).padding(32).frame(maxWidth: .infinity)

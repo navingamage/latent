@@ -183,15 +183,23 @@ nonisolated final class Flag: @unchecked Sendable {
         } }
         timer.cancel()
         job = nil
+        Self.removeIfEmpty(folder)
         switch r {
         case .success(let x):
-            if x.saved.isEmpty { try? FileManager.default.removeItem(at: folder) }
             var m = x.stoppedEarly ? "You stopped before the rest were saved." : ""
             if !x.failed.isEmpty { m += "\(x.failed.count) could not be saved: " + x.failed.prefix(4).map { "\($0.name) (\($0.why))" }.joined(separator: ", ") + (x.failed.count > 4 ? " and more." : ".") }
             else if !x.stoppedEarly { m = "Open a few and check them before you use the card again." }
+            if !x.withHoles.isEmpty { m += " Parts of the card would not read, so \(x.withHoles.count) \(x.withHoles.count == 1 ? "file has" : "files have") missing pieces: " + x.withHoles.prefix(4).joined(separator: ", ") + (x.withHoles.count > 4 ? " and more." : ".") }
             notice = Notice(title: x.saved.isEmpty ? "Nothing was saved" : "Saved \(x.saved.count) \(x.saved.count == 1 ? "file" : "files")", message: m, reveal: x.saved.isEmpty ? [] : [folder])
         case .failure(let e): notice = Notice(title: "Saving stopped", message: e.localizedDescription, reveal: FileManager.default.fileExists(atPath: folder.path) ? [folder] : [])
         }
+    }
+
+    /// The folder is made by this app just before saving. It goes again only if no file was saved in it.
+    private static func removeIfEmpty(_ u: URL) {
+        guard let all = FileManager.default.enumerator(at: u, includingPropertiesForKeys: [.isDirectoryKey]) else { return }
+        for case let f as URL in all where (try? f.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true { return }
+        try? FileManager.default.removeItem(at: u)
     }
 
     private static func free(_ n: String, in u: URL) -> String { (1...).lazy.map { $0 == 1 ? n : "\(n) \($0)" }.first { !FileManager.default.fileExists(atPath: u.appendingPathComponent($0).path) }! }
@@ -203,7 +211,11 @@ nonisolated final class Flag: @unchecked Sendable {
         p.nameFieldStringValue = c.name + ".img"
         p.message = "The copy takes as much room as the whole card: \(ByteCountFormatter.string(fromByteCount: c.size, countStyle: .file))."
         p.prompt = "Copy Card"
-        guard p.runModal() == .OK, let u = p.url else { return }
+        if p.runModal() == .OK, let u = p.url { await copy(c, to: u) }
+    }
+
+    func copy(_ c: Card, to u: URL) async {
+        guard job == nil else { return }
         let j = Job(title: "Copying \(c.name)"), ticker = Ticker()
         job = j
         let timer = Task { while !Task.isCancelled { let t = ticker.now; job?.done = Double(t.1) / Double(c.size); job?.detail = ByteCountFormatter.string(fromByteCount: t.1, countStyle: .file) + " of " + ByteCountFormatter.string(fromByteCount: c.size, countStyle: .file); try? await Task.sleep(for: .milliseconds(200)) } }

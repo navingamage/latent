@@ -22,19 +22,22 @@ struct Card: Identifiable, Equatable {
 
     init() {
         DASessionSetDispatchQueue(session, .main)
-        let me = Unmanaged.passUnretained(self).toOpaque()
+        // macOS can still call after this object is gone, so it is given something that outlives it.
+        let me = Unmanaged.passRetained(Watcher(self)).toOpaque()
         let changed: @convention(c) (DADisk, UnsafeMutableRawPointer?) -> Void = { _, me in
-            let c = Unmanaged<Cards>.fromOpaque(me!)
-            MainActor.assumeIsolated { c.takeUnretainedValue().refresh() }
+            let w = Unmanaged<Watcher>.fromOpaque(me!).takeUnretainedValue()
+            MainActor.assumeIsolated { w.cards?.refresh() }
         }
         DARegisterDiskAppearedCallback(session, nil, changed, me)
         DARegisterDiskDisappearedCallback(session, nil, changed, me)
         DARegisterDiskDescriptionChangedCallback(session, nil, [kDADiskDescriptionVolumePathKey] as CFArray, { _, _, me in
-            let c = Unmanaged<Cards>.fromOpaque(me!)
-            MainActor.assumeIsolated { c.takeUnretainedValue().refresh() }
+            let w = Unmanaged<Watcher>.fromOpaque(me!).takeUnretainedValue()
+            MainActor.assumeIsolated { w.cards?.refresh() }
         }, me)
         refresh()
     }
+
+    private nonisolated final class Watcher: @unchecked Sendable { weak var cards: Cards?; init(_ c: Cards) { cards = c } }
 
     func refresh() {
         let names = ((try? FileManager.default.contentsOfDirectory(atPath: "/dev")) ?? []).filter { $0.range(of: #"^disk\d+(s\d+)?$"#, options: .regularExpression) != nil }

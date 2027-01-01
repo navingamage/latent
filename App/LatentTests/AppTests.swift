@@ -103,6 +103,48 @@ import Testing
         try await wait("the card to come back") { m.cards.refresh(); return m.cards.list.contains { $0.id == c.disk && $0.isMounted } }
     }
 
+    /// Copying a whole card, refusing to save onto it, and pulling it out before saving.
+    @Test func copiesAndSurvivesRemoval() async throws {
+        UserDefaults.standard.set(true, forKey: "showDiskImages")
+        defer { UserDefaults.standard.removeObject(forKey: "showDiskImages") }
+        let (c, _) = try await Self.card(.fat32)
+        let m = Model()
+        try await wait("the card") { m.cards.refresh(); return m.cards.list.contains { $0.id == c.disk && $0.isMounted } }
+        let card = try #require(m.cards.list.first { $0.id == c.disk })
+        #expect(Saver.isOnCard(c.mount, card.id))
+        #expect(!Saver.isOnCard(FileManager.default.temporaryDirectory, card.id))
+        #expect(await m.cards.unmount(card) == nil)
+
+        let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: to) }
+        let copy = to.appendingPathComponent("card.img")
+        await m.copy(card, to: copy)
+        #expect(m.notice?.title == "The card is copied", "\(m.notice?.message ?? "")")
+        m.notice = nil
+        m.scan(image: copy)
+        try await wait("the scan of the copy") { m.stage == .results }
+        #expect(m.lost.count == 9)
+        // macOS will not let go of a disk image that is being read, so a card that stops answering is imitated by cutting its copy short.
+        try FileHandle(forWritingTo: copy).truncate(atOffset: 0)
+        await m.save(to: to)
+        let n = try #require(m.notice)
+        #expect(!n.title.hasPrefix("Saved"), "\(n.title): \(n.message)")
+        #expect(try FileManager.default.contentsOfDirectory(atPath: to.path) == ["card.img"], "half-written files were left behind")
+        m.leave()
+        #expect(m.stage == .choosing)
+    }
+
+    /// Windows come and go while cards do too.
+    @Test func watcherOutlivesItsOwner() async throws {
+        weak var gone: Cards?
+        do { let c = Cards(); gone = c; #expect(c.list.isEmpty) }
+        #expect(gone == nil)
+        let c = try TestCard(.fat16, megabytes: 20)
+        c.eject()
+        try await Task.sleep(for: .milliseconds(500))
+    }
+
     @Test func nothingFound() async throws {
         let c = try TestCard(.exfat)
         c.eject()
