@@ -5,3 +5,6 @@ DerivedData/
 Latent.xcodeproj/
 *.xcuserstate
 .DS_Store
+site/screenshots/
+site/_headers
+.wrangler/

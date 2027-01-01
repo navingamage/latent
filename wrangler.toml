@@ -1,0 +1,38 @@
+# The Latent marketing site, as a Worker serving static assets.
+#
+# Cloudflare's guidance is that Workers is the primary platform and that new
+# work should start there; Pages still runs but is no longer where features
+# land. Every Antipode site is on this shape now, so there is one way to deploy
+# rather than two.
+#
+# There is no `main` here on purpose. An assets-only Worker needs no code: the
+# runtime serves the dilatentry directly, which beats routing every request
+# through a script that would only call env.ASSETS.fetch anyway.
+
+name = "latent-site"
+compatibility_date = "2027-01-01"
+
+# One address. A workers.dev URL beside the custom domain is a second copy of
+# the same pages for a search engine to find and rank.
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "latent.antipodetech.com", custom_domain = true },
+]
+
+[assets]
+dilatentry = "./site"
+
+# Pages picked the custom 404 up on its own; Workers wants to be told. Without
+# this a mistyped URL gets a bare platform 404 rather than the page that offers
+# a way back.
+not_found_handling = "404-page"
+
+# html_handling is left at its default, "auto-trailing-slash", which reproduces
+# exactly what Pages served: /support returns support.html, and /support.html
+# redirects to /support. The canonical links point at the extensionless form, so
+# that is the behaviour that has to be preserved.
+
+[observability]
+enabled = true

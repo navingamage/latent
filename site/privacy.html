@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy &middot; Latent</title>
+<meta name="description" content="The Latent app has no account, no analytics and no tracking, and makes no network connections. Your photos stay on your Mac.">
+<link rel="canonical" href="https://latent.antipodetech.com/privacy">
+<meta name="theme-color" content="#0b0e1e">
+<link rel="icon" type="image/svg+xml" href="/brand/mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f7f8fa;
+    --card: #ffffff;
+    --ink: #12141c;
+    --muted: #5c6070;
+    --line: #e4e6ec;
+    --line-strong: #d2d6df;
+    --accent: #1a63db;
+    --accent-ink: #ffffff;
+    --accent-wash: #f2f6fe;
+    --gold: #f0c846;
+    --shadow: 0 1px 2px rgba(16,20,40,.04), 0 8px 24px -12px rgba(16,20,40,.16);
+    --shadow-lift: 0 2px 4px rgba(16,20,40,.05), 0 22px 44px -20px rgba(16,20,40,.28);
+
+    --ink-bg: #0b0e1e;
+    --ink-fg: #eef0f7;
+    --ink-muted: #a2a9c4;
+    --ink-line: rgba(255,255,255,.13);
+
+    --r: 16px;
+    --r-lg: 22px;
+    --maxw: 1240px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e1e;
+      --panel: #10142a;
+      --card: #141830;
+      --ink: #eef0f7;
+      --muted: #9aa0b8;
+      --line: #242942;
+      --line-strong: #333a5c;
+      --accent: #6ea8ff;
+      --accent-ink: #071021;
+      --accent-wash: #151d38;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+      --shadow-lift: 0 2px 4px rgba(0,0,0,.45), 0 22px 44px -20px rgba(0,0,0,.75);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .prose { max-width: 44rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink);
+    padding: .6rem 1rem; border-radius: 10px; font-weight: 600;
+    text-decoration: none; transition: top .15s ease;
+  }
+  .skip:focus { top: 12px; }
+
+  h1, h2, h3 { margin: 0; letter-spacing: -0.033em; font-weight: 640; line-height: 1.1; }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 4.2rem); letter-spacing: -0.042em; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+  h3 { font-size: 1.14rem; letter-spacing: -0.018em; line-height: 1.3; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-size: .78rem; font-weight: 620; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--gold); }
+  .ink .eyebrow, .page-top .eyebrow { color: var(--ink-muted); }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50;
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  /* .solid is the sub-page bar, which sits over the white page and must be the
+     same navy as the ink band under it; .stuck is the home-page bar, which
+     floats over content and wants the translucency. */
+  .site-head.solid { background: var(--ink-bg); border-bottom-color: var(--ink-line); }
+  .site-head.stuck {
+    background: rgba(11,14,30,.85);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom-color: var(--ink-line);
+  }
+  .head-in { display: flex; align-items: center; gap: 1rem; height: 72px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: .62rem;
+    text-decoration: none; color: var(--ink-fg); margin-right: auto;
+  }
+  .brand svg { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 9px; }
+  .brand b { font-weight: 620; font-size: 1.01rem; letter-spacing: -0.02em; }
+  .nav { display: flex; align-items: center; gap: .25rem; }
+  /* Direct children only, so a .btn inside the nav keeps its own colours. */
+  .nav > a {
+    color: var(--ink-muted); text-decoration: none;
+    font-size: .93rem; font-weight: 520;
+    padding: .5rem .74rem; border-radius: 9px;
+    transition: color .15s ease, background-color .15s ease;
+  }
+  .nav > a:hover { color: var(--ink-fg); background: rgba(255,255,255,.07); }
+  @media (max-width: 700px) {
+    .nav > a { padding: .5rem .45rem; font-size: .88rem; }
+  }
+  /* Three links plus the Antipode button plus the wordmark do not fit a phone:
+     at 375px the row measured 402px wide and the button hung off the edge.
+     The button goes first, because antipodetech.com is also the first entry in
+     the footer, so nothing is actually lost. */
+  @media (max-width: 620px) {
+    .nav .btn { display: none; }
+    .head-in { gap: .5rem; }
+  }
+  @media (max-width: 380px) {
+    .nav > a { padding: .5rem .3rem; font-size: .84rem; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font: inherit; font-size: .95rem; font-weight: 600;
+    padding: .72rem 1.35rem; border-radius: 999px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: transform .14s ease, box-shadow .16s ease, background-color .16s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px var(--accent); }
+  .btn-ghost-ink { color: var(--ink-fg); border-color: var(--ink-line); background: rgba(255,255,255,.04); }
+  .btn-ghost-ink:hover { background: rgba(255,255,255,.11); transform: translateY(-1px); }
+  .btn-sm { padding: .5rem 1rem; font-size: .9rem; }
+
+  /* ---------- ink band ---------- */
+  .ink { position: relative; background: var(--ink-bg); color: var(--ink-fg); isolation: isolate; }
+  .ink::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(58rem 34rem at 78% 10%, rgba(31,111,235,.30), transparent 62%),
+      radial-gradient(40rem 30rem at 4% 94%, rgba(240,200,70,.12), transparent 60%);
+  }
+  .ink::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 78%);
+  }
+
+  .hero { padding: clamp(3rem, 7vw, 5.4rem) 0 clamp(3.4rem, 7vw, 5.6rem); }
+  .hero-grid {
+    display: grid; gap: clamp(2.2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    align-items: center;
+  }
+  @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero .appicon { width: 76px; height: 76px; border-radius: 20px; display: block; margin-bottom: 1.6rem; }
+  .hero .tagline {
+    font-size: clamp(1.12rem, 1.9vw, 1.4rem); color: var(--ink-fg);
+    margin: 1.3rem 0 0; max-width: 30ch; font-weight: 500; line-height: 1.4;
+  }
+  .hero .lede { font-size: 1.05rem; color: var(--ink-muted); margin: 1.1rem 0 0; max-width: 52ch; line-height: 1.65; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 1.6rem 2.2rem; align-items: center; margin-top: 2rem; }
+
+  /* ---------- App Store ---------- */
+  /* The badge on its own. It is the most recognisable download control there
+     is, and anything set beside it competes with it rather than helping. */
+  /* Apple's own badge artwork, from their marketing tools, unaltered. The
+     guidelines require the official file where a badge is used and forbid
+     redrawing the mark, so this is served as a file rather than hand-cut into
+     inline SVG. The white variant is the one they pair with a dark background.
+     The padding is the clear space they ask for, 10% of the badge height. */
+  .badge { display: inline-block; padding: 4.7px; border-radius: 9px; line-height: 0; }
+  .badge img { height: 47px; width: auto; display: block; }
+  .badge:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* One screenshot, floated in the hero. */
+  .hero-shot { justify-self: center; width: min(100%, 290px); }
+  .hero-shot img {
+    width: 100%; height: auto; display: block; border-radius: 26px;
+    border: 1px solid var(--ink-line);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.05);
+  }
+
+  /* ---------- sections ---------- */
+  section { scroll-margin-top: 82px; }
+  .sec { padding: clamp(3.4rem, 7vw, 5.6rem) 0; }
+  .sec-head { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .sec-head p { color: var(--muted); font-size: 1.05rem; margin: 1rem 0 0; max-width: 54ch; }
+  .alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* ---------- screenshot gallery ---------- */
+  .shots {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  /* Two across on a phone, so four screens are two rows rather than four
+     full-height ones to scroll past. */
+  @media (max-width: 600px) { .shots { grid-template-columns: repeat(2, 1fr); gap: 10px; } .shots img { border-radius: 14px; } }
+  .shots img {
+    width: 100%; height: auto; display: block; border-radius: 20px;
+    border: 1px solid var(--line); background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- cards ---------- */
+  /* The column count is set per section rather than by auto-fit, because
+     auto-fit picks the same width for every block and then a five-card
+     section breaks 4 + 1 while a four-card section breaks perfectly. The
+     generator counts the cards and writes --cols. */
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .cards { grid-template-columns: repeat(var(--cols, 3), 1fr); } }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: 1.5rem 1.45rem 1.6rem;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+  .card p { color: var(--muted); font-size: .95rem; margin: .55rem 0 0; line-height: 1.6; }
+  .card p:first-child { margin-top: 0; }
+  .card a { font-weight: 560; }
+
+  /* ---------- faq ---------- */
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 1.15rem 2.4rem 1.15rem 0;
+    font-weight: 580; font-size: 1.02rem; position: relative;
+    letter-spacing: -0.012em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; position: absolute; right: .5rem; top: 1.55rem;
+    width: 9px; height: 9px; border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted); transform: rotate(45deg);
+    transition: transform .18s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); top: 1.75rem; }
+  .faq summary:hover { color: var(--accent); }
+  .faq .body { padding: 0 2.4rem 1.35rem 0; color: var(--muted); }
+  .faq .body p { margin: 0 0 .9rem; }
+  .faq .body p:last-child { margin-bottom: 0; }
+  .faq .body ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
+
+  /* ---------- disclaimer ---------- */
+  .note {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 3px solid var(--gold); border-radius: 14px;
+    padding: 1.25rem 1.4rem; color: var(--muted); font-size: .96rem;
+  }
+  .alt .note { background: var(--card); }
+  .note p { margin: 0; }
+  .note p + p { margin-top: .8rem; }
+
+  /* ---------- sub-page top ---------- */
+  .page-top {
+    background: var(--ink-bg); color: var(--ink-fg);
+    padding: clamp(2.4rem, 5vw, 3.8rem) 0 clamp(2.4rem, 5vw, 3.6rem);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .page-top h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
+  .page-top .updated { color: var(--ink-muted); font-size: .93rem; margin: 1rem 0 0; }
+
+  main.doc { padding: clamp(2.6rem, 5vw, 4rem) 0 clamp(3.2rem, 6vw, 5rem); }
+  main.doc h2 { font-size: 1.26rem; letter-spacing: -0.022em; margin: 2.8rem 0 .7rem; }
+  main.doc h2:first-of-type { margin-top: 0; }
+  main.doc h3 { font-size: 1.05rem; margin: 1.9rem 0 .5rem; }
+  main.doc p { margin: 0 0 1.05rem; }
+  main.doc .lede { font-size: 1.1rem; color: var(--muted); margin-bottom: 2rem; }
+  main.doc ul, main.doc ol { padding-left: 1.2rem; margin: 0 0 1.05rem; }
+  main.doc li { margin: .45rem 0; }
+  main.doc .updated { color: var(--muted); font-size: .92rem; }
+  main.doc .muted { color: var(--muted); }
+  main.doc .card { margin: 1.6rem 0; }
+  main.doc .note { margin-top: 2.6rem; }
+  /* Kith's privacy page is a data/why table. It has to scroll inside its own
+     box rather than widening the page on a phone. */
+  main.doc .tablewrap { overflow-x: auto; margin: 1.6rem 0; }
+  main.doc table {
+    width: 100%; border-collapse: collapse; font-size: .95rem;
+    min-width: 30rem;
+  }
+  main.doc th, main.doc td {
+    text-align: left; vertical-align: top;
+    padding: .8rem .9rem; border-bottom: 1px solid var(--line);
+  }
+  main.doc th {
+    font-size: .78rem; font-weight: 620; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted);
+    border-bottom-color: var(--line-strong);
+  }
+  main.doc tr:last-child td { border-bottom: 0; }
+  main.doc td:first-child { font-weight: 560; color: var(--ink); white-space: nowrap; }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    background: var(--ink-bg); color: var(--ink-muted);
+    padding: clamp(2.8rem, 5vw, 4rem) 0 2.2rem; font-size: .93rem;
+  }
+  .foot-grid {
+    display: grid; gap: 2.2rem;
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .foot-grid { grid-template-columns: 1fr; } }
+  .foot-grid h4 {
+    margin: 0 0 .9rem; font-size: .77rem; font-weight: 620;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--ink-fg);
+  }
+  .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .58rem; }
+  .foot-grid a { color: var(--ink-muted); text-decoration: none; }
+  .foot-grid a:hover { color: var(--ink-fg); text-decoration: underline; }
+  .foot-about p { margin: .9rem 0 0; max-width: 34ch; line-height: 1.6; }
+  .foot-bottom {
+    margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid var(--ink-line);
+    display: flex; gap: 1rem 1.6rem; flex-wrap: wrap; justify-content: space-between;
+    font-size: .86rem;
+  }
+
+  /* ---------- reveal ---------- */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  .prose p.fine { font-size: 13px; color: var(--muted); margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head solid" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="latent-head-bg" gradientUnits="userSpaceOnUse" x1="24.3" y1="0" x2="72.8" y2="100"><stop offset="0" stop-color="#8e1f1a"/><stop offset="1" stop-color="#2a0808"/></linearGradient><linearGradient id="latent-head-sky" gradientUnits="userSpaceOnUse" x1="50" y1="20.6" x2="50" y2="55.1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#e8604c"/></linearGradient><linearGradient id="latent-head-fade" gradientUnits="userSpaceOnUse" x1="25.5" y1="63.6" x2="55.8" y2="44.2"><stop offset="0" stop-color="#fff6ea" stop-opacity=".96"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#latent-head-bg)"/><g transform="rotate(5.73 50 50)"><rect x="19.7" y="16" width="60.7" height="68" fill="#fff6ea"/><rect x="24.3" y="20.6" width="51.4" height="50.3" fill="url(#latent-head-sky)"/><circle cx="60.9" cy="35" r="5.6" fill="#fff3d6"/><path d="M24.3 55.8 41.3 35.7 63.1 61.2 26.5 70.9H24.3Z" fill="#7a2e4d"/><path d="M39.9 70.9 60.7 46.6 75.7 63.5V70.9Z" fill="#4a1b3a"/><rect x="24.3" y="20.6" width="51.4" height="50.3" fill="url(#latent-head-fade)"/></g></svg>
+      <b>Latent</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      <a class="btn btn-ghost-ink btn-sm" href="https://antipodetech.com/">Antipode</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-top">
+  <div class="wrap prose">
+    <p class="eyebrow">Latent</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated 1 January 2027</p>
+  </div>
+</div>
+
+<main class="doc" id="main">
+  <div class="wrap prose">
+
+    <h2>The short version</h2>
+    <p>Your photos stay on your Mac. The app has no account, no analytics, no crash reporter and no advertising, and it makes no network connections. We never receive your photos or anything about them.</p>
+
+    <h2>What Latent reads</h2>
+    <p>Only the card or card copy you choose to scan. It reads all of it, including files you did not mean to recover, because that is how lost ones are found. What it finds is shown to you and to nobody else.</p>
+
+    <h2>Your password</h2>
+    <p>macOS asks for an administrator&rsquo;s password before a card is read. macOS shows that window and checks the password. Latent never sees it.</p>
+
+    <h2>What Latent keeps on your Mac</h2>
+    <p>The files you choose to save, in the folder you choose, and a copy of the card if you ask for one. A copy holds everything on the card, deleted photos included, so delete it when you are done. macOS remembers the size and place of the window. Latent keeps no record of what it found.</p>
+
+    <h2>Downloads and this website</h2>
+    <p>The download and the source code are on GitHub, so GitHub sees your request under its own privacy policy. Latent Help opens in your browser. This website is served by Cloudflare, which checks visitors for bots and may set a cookie to do it. The website has no adverts and no forms.</p>
+    <p>The website does count visits, using Cloudflare Web Analytics. It records the page that was opened, roughly where in the world the request came from and the kind of browser. It uses no cookie. None of this is in the app.</p>
+
+    <h2>If you write to us</h2>
+    <p>We use your email address to answer you, and nothing else. An issue on GitHub is public, so leave private details and private photos out of it.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date at the top changes, and the new version is here before the release that needs it.</p>
+
+    <h2>Asking us</h2>
+    <p>Write to <!--email_off--><a href="mailto:hello@antipodetech.com">hello@antipodetech.com</a><!--/email_off-->.</p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="latent-foot-bg" gradientUnits="userSpaceOnUse" x1="24.3" y1="0" x2="72.8" y2="100"><stop offset="0" stop-color="#8e1f1a"/><stop offset="1" stop-color="#2a0808"/></linearGradient><linearGradient id="latent-foot-sky" gradientUnits="userSpaceOnUse" x1="50" y1="20.6" x2="50" y2="55.1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#e8604c"/></linearGradient><linearGradient id="latent-foot-fade" gradientUnits="userSpaceOnUse" x1="25.5" y1="63.6" x2="55.8" y2="44.2"><stop offset="0" stop-color="#fff6ea" stop-opacity=".96"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#latent-foot-bg)"/><g transform="rotate(5.73 50 50)"><rect x="19.7" y="16" width="60.7" height="68" fill="#fff6ea"/><rect x="24.3" y="20.6" width="51.4" height="50.3" fill="url(#latent-foot-sky)"/><circle cx="60.9" cy="35" r="5.6" fill="#fff3d6"/><path d="M24.3 55.8 41.3 35.7 63.1 61.2 26.5 70.9H24.3Z" fill="#7a2e4d"/><path d="M39.9 70.9 60.7 46.6 75.7 63.5V70.9Z" fill="#4a1b3a"/><rect x="24.3" y="20.6" width="51.4" height="50.3" fill="url(#latent-foot-fade)"/></g></svg>
+          <b>Latent</b>
+        </a>
+        <p>Gets deleted photos and videos back from camera cards. Free, for the Mac.</p>
+      </div>
+      <div>
+        <h4>Latent</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="https://github.com/navingamage/latent">Source code</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Antipode</h4>
+        <ul>
+          <li><a href="https://antipodetech.com/">antipodetech.com</a></li>
+          <li><!--email_off--><a href="mailto:hello@antipodetech.com">hello@antipodetech.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2027 Antipode Technologies Inc.</span>
+      <span>Latent is made by Antipode Technologies Inc. in Ontario, Canada.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var head = document.getElementById('head');
+  if (head && head.dataset.sticky === 'hero') {
+    var onScroll = function () { head.classList.toggle('stuck', window.scrollY > 10); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  var items = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var i = 0; i < items.length; i++) items[i].classList.add('in');
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

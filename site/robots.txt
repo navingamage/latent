@@ -1,0 +1,20 @@
+# latent.antipodetech.com
+#
+# Nothing here is off limits to a crawler. The site is four pages, and the one
+# that should stay out of an index, 404.html, says so with a noindex tag. That
+# is the reliable way round: a robots.txt disallow only stops the crawl, and a
+# page blocked from crawling can still be indexed from a link somewhere else.
+#
+# Content-Signal carries over what Cloudflare used to inject here on its own.
+# Serving a robots.txt of our own replaces that file, so the policy has to be
+# restated or it silently disappears. search=yes keeps the pages indexable and
+# quotable in search results. ai-train=no withholds permission to train a model
+# on them, and says nothing about AI search answers, which are covered by
+# ai-input and left unstated. The same policy as antipodetech.com, because this
+# is the same company's writing on the same domain.
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+Allow: /
+
+Sitemap: https://latent.antipodetech.com/sitemap.xml

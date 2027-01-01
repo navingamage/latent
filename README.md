@@ -2,7 +2,7 @@
 
 Gets deleted photos and videos back from camera cards. A free, open source Mac app.
 
-![Photos found on a card whose file lists were destroyed](docs/results.jpg)
+![Photos found on a card whose file lists were destroyed](docs/screenshots/01-results.jpg)
 
 A card does not wipe a photo when you delete it. It only marks the space as free, and the picture stays there until something new is written over it. Latent reads the whole card, finds those pictures, shows them to you, and saves the ones you choose to your Mac.
 
