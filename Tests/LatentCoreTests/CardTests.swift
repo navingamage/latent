@@ -138,6 +138,25 @@ import UniformTypeIdentifiers
         #expect(sha(try CardSource(path: c.file.path).contents(of: f)) == sha(d))
     }
 
+    /// A failing card returns rubbish for its own lists. That must never crash or hang a scan.
+    @Test(arguments: [TestCard.Kind.fat16, .exfat]) func survivesBrokenLists(_ k: TestCard.Kind) async throws {
+        let c = try TestCard(k, megabytes: 20)
+        for n in 1...4 { try c.write("DCIM/100CANON/IMG_000\(n).JPG", Sample.photo(n, size: (500, 400))) }
+        try c.erase("DCIM/100CANON/IMG_0002.JPG")
+        c.eject()
+        let good = try Data(contentsOf: c.file), v = try Volume.find(Reader(CardSource(path: c.file.path)))[0], lists = Int(v.dataStart) + 24 * v.clusterSize
+        var r = Random(k == .fat16 ? 3 : 4)
+        for round in 0..<30 {
+            var d = good
+            // Change bytes that are in use, which is where a change matters.
+            var left = round % 3 == 0 ? 3 : 200
+            while left > 0 { let i = Int.random(in: 0..<(round % 4 == 0 ? 512 : lists), using: &r); if d[i] != 0 || left % 7 == 0 { d[i] = UInt8.random(in: 0...255, using: &r); left -= 1 } }
+            try d.write(to: c.file)
+            let s = try CardSource(path: c.file.path), x = try Scanner(s).run()
+            for f in x.files { #expect(f.runs.allSatisfy { $0.at >= 0 && $0.end <= s.size + Int64(v.clusterSize) && $0.count > 0 }) }
+        }
+    }
+
     @Test func savesSafely() throws {
         let c = try TestCard(.exfat), d = Sample.photo(1)
         try c.write("DCIM/100CANON/IMG_0001.JPG", d)

@@ -6,16 +6,16 @@ import ImageIO
 import UniformTypeIdentifiers
 @testable import LatentCore
 
-func sha(_ d: Data) -> String { SHA256.hash(data: d).prefix(8).map { String(format: "%02x", $0) }.joined() }
+nonisolated func sha(_ d: Data) -> String { SHA256.hash(data: d).prefix(8).map { String(format: "%02x", $0) }.joined() }
 
-struct Random: RandomNumberGenerator {
+nonisolated struct Random: RandomNumberGenerator {
     var s: UInt64
     init(_ n: Int) { s = UInt64(n) &* 0x9E37_79B9_7F4A_7C15 | 1 }
     mutating func next() -> UInt64 { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s }
 }
 
 /// Photos and recordings made up for the tests. Each number gives a different one, and always the same one.
-enum Sample {
+nonisolated enum Sample {
     static func picture(_ n: Int, _ w: Int = 1600, _ h: Int = 1200) -> CGImage {
         var r = Random(n + 1)
         let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
@@ -40,7 +40,7 @@ enum Sample {
         let u = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + (type == .mov ? ".mov" : ".mp4"))
         defer { try? FileManager.default.removeItem(at: u) }
         let w = try AVAssetWriter(outputURL: u, fileType: type)
-        let i = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 640, AVVideoHeightKey: 480])
+        let i = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 640, AVVideoHeightKey: 480, AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 40_000_000]])
         let a = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: i, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: 640, kCVPixelBufferHeightKey as String: 480])
         w.add(i)
         w.startWriting()
@@ -48,21 +48,24 @@ enum Sample {
         for f in 0..<frames {
             while !i.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(5)) }
             var b: CVPixelBuffer?
-            CVPixelBufferPoolCreatePixelBuffer(nil, a.pixelBufferPool!, &b)
+            CVPixelBufferCreate(nil, 640, 480, kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:] as CFDictionary] as CFDictionary, &b)
             CVPixelBufferLockBaseAddress(b!, [])
-            let c = CGContext(data: CVPixelBufferGetBaseAddress(b!), width: 640, height: 480, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(b!), space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
-            c.draw(picture(n * 100 + f, 640, 480), in: CGRect(x: 0, y: 0, width: 640, height: 480))
+            let img = picture(n * 100 + f, 640, 480), from = img.dataProvider!.data! as Data, to = CVPixelBufferGetBaseAddress(b!)!.assumingMemoryBound(to: UInt8.self), row = CVPixelBufferGetBytesPerRow(b!)
+            for y in 0..<480 { for x in 0..<640 { for k in 0..<3 { to[y * row + x * 4 + k] = from[y * img.bytesPerRow + x * 4 + k] }; to[y * row + x * 4 + 3] = 255 } }
             CVPixelBufferUnlockBaseAddress(b!, [])
-            a.append(b!, withPresentationTime: CMTime(value: CMTimeValue(f), timescale: 24))
+            guard a.append(b!, withPresentationTime: CMTime(value: CMTimeValue(f), timescale: 24)) else { throw w.error ?? CocoaError(.fileWriteUnknown) }
         }
         i.markAsFinished()
         await w.finishWriting()
-        return try Data(contentsOf: u)
+        let d = try Data(contentsOf: u)
+        // A recording with nothing in it would make every test of it meaningless.
+        guard d.count > 500_000 else { throw CocoaError(.fileWriteUnknown, userInfo: [NSLocalizedDescriptionKey: "The test movie came out at \(d.count) bytes."]) }
+        return d
     }
 }
 
 /// A card in a file, formatted and filled by macOS itself.
-final class TestCard {
+nonisolated final class TestCard {
     let file: URL
     private(set) var disk = ""
     private(set) var mount: URL!

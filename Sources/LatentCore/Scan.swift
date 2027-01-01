@@ -44,6 +44,7 @@ public struct ScanResult: Sendable {
     public var overwritten = 0
     public var stoppedEarly = false
     public var unreadable: Int64 = 0
+    public init() {}
 }
 
 /// Looks for photos and videos on a card, first in its folder lists and then everywhere else.

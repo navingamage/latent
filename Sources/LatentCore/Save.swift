@@ -17,6 +17,18 @@ extension CardSource {
     }
 }
 
+extension CardSource {
+    /// Some of a file, from any place in it.
+    public func part(of f: Found, from: Int64, count: Int) throws -> Data {
+        var skip = from
+        for r in f.runs {
+            if skip >= r.count { skip -= r.count; continue }
+            return Data(try read(r.at + skip, Int(min(Int64(count), r.count - skip))))
+        }
+        return Data()
+    }
+}
+
 public struct SaveReport: Sendable {
     public var saved: [URL] = []
     public var failed: [(name: String, why: String)] = []
@@ -25,6 +37,7 @@ public struct SaveReport: Sendable {
 
 public enum Saver {
     /// Copies files off the card. `cardDisk` is the card's name, such as "disk4", so that it can refuse to save onto it.
+    @discardableResult
     public static func save(_ files: [Found], from s: CardSource, to folder: URL, cardDisk: String? = nil, keepFolders: Bool = true, progress: (_ files: Int, _ bytes: Int64) -> Bool = { _, _ in true }) throws -> SaveReport {
         try check(folder, needs: files.reduce(0) { $0 + $1.size }, cardDisk)
         var out = SaveReport(), bytes: Int64 = 0

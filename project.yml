@@ -1,0 +1,66 @@
+# The Xcode project is generated from this file and not committed.
+# `make app` runs XcodeGen and builds.
+name: Latent
+options:
+  bundleIdPrefix: com.antipodetech
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  LatentCore:
+    path: .
+
+targets:
+  Latent:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Latent
+    dependencies:
+      - package: LatentCore
+        product: LatentCore
+    scheme:
+      testTargets: [LatentTests]
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Latent
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.photography
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSHumanReadableCopyright: Copyright © 2026 Antipode Technologies Inc. MIT licence.
+        NSPrincipalClass: NSApplication
+        NSRemovableVolumesUsageDescription: Latent reads your camera card to find lost photos and videos. It never changes the card.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.antipodetech.latent
+        PRODUCT_NAME: Latent
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: "YES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: "YES"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 3PYA7W8KLK
+
+  LatentTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: App/LatentTests
+    dependencies:
+      - target: Latent
+      - package: LatentCore
+        product: LatentCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.antipodetech.latent.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 3PYA7W8KLK
