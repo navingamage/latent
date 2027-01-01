@@ -6,7 +6,7 @@
 # rather than two.
 #
 # There is no `main` here on purpose. An assets-only Worker needs no code: the
-# runtime serves the dilatentry directly, which beats routing every request
+# runtime serves the directory directly, which beats routing every request
 # through a script that would only call env.ASSETS.fetch anyway.
 
 name = "latent-site"
@@ -22,7 +22,7 @@ routes = [
 ]
 
 [assets]
-dilatentry = "./site"
+directory = "./site"
 
 # Pages picked the custom 404 up on its own; Workers wants to be told. Without
 # this a mistyped URL gets a bare platform 404 rather than the page that offers
