@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: test test-app test-all test-image app run icon clean
+.PHONY: test test-app test-all test-image app run dist icon clean
 
 # Signed for this Mac only, so that building needs no Apple developer account.
 LOCAL := CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO
@@ -31,6 +31,11 @@ app:
 
 run: app
 	open "$(BUILT)"
+
+# The download: signed, notarized and ready to publish, in build/dist. Needs the
+# Antipode Technologies certificate. Everyone else wants `make app`.
+dist:
+	Scripts/make-dist.sh
 
 icon:
 	swift Scripts/make-icon.swift
