@@ -8,6 +8,14 @@ A card does not wipe a photo when you delete it. It only marks the space as free
 
 **Stop using the card first.** Every new photo can replace an old one.
 
+## Install
+
+[Download Latent for Mac](https://github.com/navingamage/latent/releases/latest/download/Latent.dmg), open the disk image and drag Latent to Applications. Do not save the download to the card you are recovering from. You need macOS 14 or later, on Apple silicon or Intel. The app is signed by Antipode Technologies Inc. and notarized by Apple.
+
+macOS asks for an administrator's password when you scan a card, because reading a whole card needs one. macOS shows that window, and Latent never sees the password.
+
+Latent does not check for updates. New versions are on the [releases page](https://github.com/navingamage/latent/releases).
+
 ## What it does
 
 - Finds photos and videos that were deleted, lost when the card was formatted, or stuck on a card your Mac cannot open.
@@ -41,6 +49,8 @@ Raw photos and videos have no built-in way to check every byte, so Latent says t
 
 The tests make cards as disk images, fill them, erase or format them, and compare every recovered file with the original byte for byte. They also check that a scan leaves the card image unchanged, that photos which were partly written over are never called complete, that a file crossing an unreadable patch is reported as damaged, and that corrupted cards do not crash the app.
 
+The password step was tried in the signed app, with a locked disk image in place of a card.
+
 Not tested yet: a physical card in a card reader, a card that is really failing, and raw or MTS files from real cameras. If you try one of those, please open an issue and say how it went.
 
 ## Build it
@@ -54,8 +64,6 @@ brew install xcodegen
 ```bash
 make run
 ```
-
-macOS asks for an administrator's password when you scan a card, because reading a whole card needs one. macOS shows that window, and Latent never sees the password.
 
 To run the tests:
 
