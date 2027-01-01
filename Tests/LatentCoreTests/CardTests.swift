@@ -157,6 +157,32 @@ import UniformTypeIdentifiers
         }
     }
 
+    /// Part of the card will not read. Files across it are damaged, the rest are not, and saving says so.
+    @Test func badPatches() async throws {
+        let c = try TestCard(.exfat)
+        let movie = try await Sample.movie(1), good = Sample.photo(2)
+        try c.write("DCIM/100CANON/MVI_0001.MOV", movie)
+        try c.write("DCIM/100CANON/IMG_0002.JPG", good)
+        for p in ["MVI_0001.MOV", "IMG_0002.JPG"] { try c.erase("DCIM/100CANON/" + p) }
+        c.eject()
+        let clean = try c.scan(), v = try #require(clean.files.first { $0.name == "MVI_0001.MOV" })
+        #expect(v.condition == .likely && clean.unreadable == 0)
+        let s = try CardSource(path: c.file.path)
+        s.faults = [Run(at: v.runs[0].at + 1 << 20, count: 4096)]
+        let x = try Scanner(s).run(), to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        #expect(x.unreadable >= 4096)
+        try FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: to) }
+        let r = try Saver.save(x.files, from: s, to: to, keepFolders: false)
+        // A scan need not read all of a long video, so the patch may only turn up while saving.
+        #expect(x.files.first { $0.name == "MVI_0001.MOV" }?.condition == .damaged || r.withHoles == ["MVI_0001.MOV"])
+        #expect(r.withHoles == ["MVI_0001.MOV"])
+        #expect(x.files.first { $0.name == "IMG_0002.JPG" }?.condition == .whole)
+        #expect(try Data(contentsOf: to.appendingPathComponent("IMG_0002.JPG")) == good)
+        let kept = try Data(contentsOf: to.appendingPathComponent("MVI_0001.MOV"))
+        #expect(kept.count == movie.count && zip(kept, movie).count { $0 != $1 } <= 8192)
+    }
+
     @Test func savesSafely() throws {
         let c = try TestCard(.exfat), d = Sample.photo(1)
         try c.write("DCIM/100CANON/IMG_0001.JPG", d)

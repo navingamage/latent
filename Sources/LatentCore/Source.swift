@@ -24,6 +24,8 @@ public final class CardSource: @unchecked Sendable {
     let block: Int
     private let lock = NSLock()
     private var bad: [Run] = []
+    /// Places that refuse to read, for tests. Set before the first read.
+    var faults: [Run] = []
 
     /// Takes over an open descriptor, which must be read-only.
     public init(descriptor: Int32) throws {
@@ -55,6 +57,9 @@ public final class CardSource: @unchecked Sendable {
     /// Parts of the card that would not read. They come back as zeros.
     public var unreadable: [Run] { lock.withLock { bad } }
 
+    /// True when part of a file would not read, which leaves a hole in it.
+    public func hasHoles(_ f: Found) -> Bool { let b = unreadable; return !b.isEmpty && f.runs.contains { r in b.contains { $0.overlaps(r) } } }
+
     /// Reads up to `count` bytes, fewer at the end of the card.
     func read(_ at: Int64, _ count: Int) throws -> [UInt8] {
         let n = Int(min(Int64(count), size - at))
@@ -71,8 +76,12 @@ public final class CardSource: @unchecked Sendable {
     private func fill(_ buf: inout [UInt8], _ i: Int, _ at: Int64, _ n: Int) throws {
         var done = 0
         while done < n {
-            let r = buf.withUnsafeMutableBytes { pread(fd, $0.baseAddress! + i + done, n - done, at + Int64(done)) }
+            let want = Run(at: at + Int64(done), count: Int64(n - done)), broken = faults.contains { $0.overlaps(want) }
+            let r = broken ? -1 : buf.withUnsafeMutableBytes { pread(fd, $0.baseAddress! + i + done, n - done, want.at) }
+            if broken { errno = EIO }
             if r > 0 { done += r; continue }
+            // Nothing is asked for past the end, so an early end means the card or its copy is gone.
+            if r == 0 { throw RecoveryError.cardGone }
             if r < 0, errno == EINTR { continue }
             if r < 0, errno == ENXIO || errno == ENODEV || errno == EBADF { throw RecoveryError.cardGone }
             // A bad patch. Read around it in smaller pieces and leave zeros where nothing comes back.

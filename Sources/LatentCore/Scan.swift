@@ -81,6 +81,7 @@ public final class Scanner {
         out.files = files.values.sorted { ($0.folder, $0.name, $0.id) < ($1.folder, $1.name, $1.id) }
         out.overwritten = overwritten
         out.unreadable = source.unreadable.reduce(0) { $0 + $1.count }
+        for i in out.files.indices where source.hasHoles(out.files[i]) { out.files[i].condition = .damaged }
         return out
     }
 

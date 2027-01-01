@@ -32,6 +32,8 @@ extension CardSource {
 public struct SaveReport: Sendable {
     public var saved: [URL] = []
     public var failed: [(name: String, why: String)] = []
+    /// Saved, with blank patches where the card would not read.
+    public var withHoles: [String] = []
     public var stoppedEarly = false
 }
 
@@ -66,6 +68,7 @@ public enum Saver {
                 }
                 if let d = f.date { try? fm.setAttributes([.creationDate: d, .modificationDate: d], ofItemAtPath: u.path) }
                 out.saved.append(u)
+                if s.hasHoles(f) { out.withHoles.append(u.lastPathComponent) }
             } catch {
                 // Never leave half a file that looks like a saved one.
                 if let u = target { try? fm.removeItem(at: u) }
